@@ -1,7 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-
 class Course(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField()
@@ -10,18 +9,16 @@ class Course(models.Model):
     def __str__(self):
         return self.title
 
-
 class Lesson(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='lessons')
     title = models.CharField(max_length=200)
-    content = models.TextField(blank=True)  # optional text content
+    content = models.TextField(blank=True)
     pdf = models.FileField(upload_to='lessons/pdfs/', blank=True, null=True)
     video = models.FileField(upload_to='lessons/videos/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.title} ({self.course.title})"
-
 
 class UserProgress(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
